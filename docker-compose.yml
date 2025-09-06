@@ -29,13 +29,28 @@ services:
       SPRING_DEVTOOLS_RESTART_ENABLED: true
       SPRING_PROFILES_ACTIVE: dev
     ports:
-      - "8080:8080"
+      - "8090:8080"
     volumes:
       - .:/app
     networks:
       - spring_network
     depends_on:
       - mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: spring_phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: user
+      PMA_PASSWORD: password
+    ports:
+      - "8081:80"
+    depends_on:
+      - mysql
+    networks:
+      - spring_network
 
 networks:
   spring_network:

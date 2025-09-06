@@ -37,6 +37,6 @@ WORKDIR /app/firstproject
 EXPOSE 8080
 
 # Enable devtools for real-time updates
-# ENTRYPOINT ["java", "-Dspring.devtools.remote.secret=your_secret", "-Dspring.devtools.livereload.enabled=true", "-jar", "app.jar"]
+#ENTRYPOINT ["java", "-Dspring.devtools.remote.secret=your_secret", "-Dspring.devtools.livereload.enabled=true", "-jar", "app.jar"]
 
 ENTRYPOINT ["mvn", "clean", "spring-boot:run"]
